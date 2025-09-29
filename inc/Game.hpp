@@ -1,0 +1,42 @@
+#pragma once
+
+#include <SFML/Graphics.hpp>
+#include <memory>
+#include <vector>
+
+class Player;
+class Bullet;
+class Enemy;
+class ResourceManager;
+
+class Game {
+public:
+	Game();
+	~Game();
+	void run();
+
+private:
+	void processEvents();
+	void update(sf::Time dt);
+	void render();
+
+	void handlePlayerShooting();
+	void spawnEnemy();
+
+	sf::RenderWindow mWindow;
+	std::unique_ptr<Player> mPlayer;
+	std::vector<std::unique_ptr<Bullet>> mBullets;
+	std::vector<std::unique_ptr<Enemy>> mEnemies;
+
+	// particle effects for hits
+	std::unique_ptr<class ParticleSystem> mParticles;
+
+	ResourceManager* mResources = nullptr;
+
+	int mScore = 0;
+
+	sf::Clock mSpawnClock;
+	float mSpawnInterval = 1.2f; // seconds
+
+	bool mIsRunning = true;
+};
