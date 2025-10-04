@@ -5,6 +5,8 @@
 
 class Bullet : public Entity {
 public:
+    static constexpr float SPEED = 620.f;
+
     Bullet(const sf::Vector2f& pos, const sf::Vector2f& vel);
     void update(float dt) override;
     void render(sf::RenderWindow& window) override;

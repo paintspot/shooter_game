@@ -4,6 +4,7 @@
 #include "Enemy.hpp"
 #include "ResourceManager.hpp"
 #include "ParticleSystem.hpp"
+#include "Interface.hpp"
 
 #include <iostream>
 #include <algorithm>
@@ -23,6 +24,23 @@ Game::Game()
     mWindow.setFramerateLimit(60);
     mPlayer = std::make_unique<Player>(sf::Vector2f(400.f, 300.f));
     mParticles = std::make_unique<ParticleSystem>();
+    mInterface = std::make_unique<Interface>();
+    // attempt to load a spark texture for particles (assets/images)
+    {
+        sf::Texture tex;
+        bool loaded = false;
+        // try several likely locations
+        std::vector<std::string> tries = {
+            "assets/images/spark.png",
+            "../assets/images/spark.png",
+        };
+        for (auto &p : tries) {
+            if (tex.loadFromFile(p)) { loaded = true; break; }
+        }
+        if (loaded) {
+            mParticles->setTexture(tex);
+        }
+    }
     (void)ResourceManager(); // keep header referenced
 }
 
@@ -47,6 +65,12 @@ void Game::processEvents() {
         if (event.type == sf::Event::MouseButtonPressed) {
             if (event.mouseButton.button == sf::Mouse::Left) {
                 handlePlayerShooting();
+            }
+        }
+        if (event.type == sf::Event::KeyPressed) {
+            if (event.key.code >= sf::Keyboard::Num1 && event.key.code <= sf::Keyboard::Num5) {
+                int idx = static_cast<int>(event.key.code - sf::Keyboard::Num1 + 1);
+                if (mInterface) mInterface->setWeapon(static_cast<WeaponType>(idx));
             }
         }
     }
@@ -140,6 +164,9 @@ void Game::render() {
 
     // render particles on top
     mParticles->render(mWindow);
+
+    // render interface
+    if (mInterface) mInterface->render(mWindow);
 
     (void)mScore;
 

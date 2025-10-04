@@ -1,6 +1,6 @@
 #include "Player.hpp"
 #include "Bullet.hpp"
-
+#include <random>
 #include <cmath>
 
 Player::Player(const sf::Vector2f& pos) {
@@ -46,10 +46,27 @@ std::unique_ptr<Bullet> Player::shoot(const sf::Vector2f& target) {
     mShootTimer = 0.f;
 
     sf::Vector2f dir = target - mSprite.getPosition();
-    float len = std::sqrt(dir.x*dir.x + dir.y*dir.y);
+    float len = std::sqrt(dir.x * dir.x + dir.y * dir.y);
     if (len == 0.f) return nullptr;
     dir /= len;
 
-    sf::Vector2f vel = dir * 420.f;
+    // pick a small random angle in radians (say ±5 degrees = ±0.087 rad)
+    static std::random_device rd;
+    static std::mt19937 gen(rd());
+    std::uniform_real_distribution<float> dist(-0.087f, 0.087f); // ~±5 deg
+
+    float angle = dist(gen);
+    float cosA = std::cos(angle);
+    float sinA = std::sin(angle);
+
+    // rotate dir by angle
+    sf::Vector2f randomizedDir(
+        dir.x * cosA - dir.y * sinA,
+        dir.x * sinA + dir.y * cosA
+    );
+
+    // scale to bullet speed
+    sf::Vector2f vel = randomizedDir * Bullet::SPEED;
+
     return std::make_unique<Bullet>(mSprite.getPosition() + dir * (mSprite.getRadius() + 6.f), vel);
 }

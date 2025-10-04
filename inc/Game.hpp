@@ -8,6 +8,7 @@ class Player;
 class Bullet;
 class Enemy;
 class ResourceManager;
+class Interface;
 
 class Game {
 public:
@@ -30,6 +31,9 @@ private:
 
 	// particle effects for hits
 	std::unique_ptr<class ParticleSystem> mParticles;
+
+	// UI interface
+	std::unique_ptr<class Interface> mInterface;
 
 	ResourceManager* mResources = nullptr;
 
