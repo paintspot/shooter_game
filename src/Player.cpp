@@ -78,11 +78,16 @@ std::vector<std::unique_ptr<Bullet>> Player::shootShotgun(const sf::Vector2f& ta
     float len = std::sqrt(dir.x * dir.x + dir.y * dir.y);
     if (len == 0.f) return {};
     dir /= len;
+    static std::random_device rd;
+    static std::mt19937 gen(rd());
+    std::uniform_real_distribution<float> spread(-0.349f, 0.349f); // ~±20 deg
+    std::uniform_real_distribution<float> speed(0.8f, 1.2f); // ~±20 deg
 
     // create multiple bullets with slight angle variations
     std::vector<std::unique_ptr<Bullet>> pellets;
-    for (int i = -2; i <= 2; ++i) {
-        float angle = i * 0.1f; // spread of 0.2 radians
+    for (int i = 0; i < 10; ++i) {
+        
+        float angle = spread(gen);
         float cosA = std::cos(angle);
         float sinA = std::sin(angle);
 
@@ -91,7 +96,7 @@ std::vector<std::unique_ptr<Bullet>> Player::shootShotgun(const sf::Vector2f& ta
             dir.x * sinA + dir.y * cosA
         );
 
-        sf::Vector2f vel = randomizedDir * Bullet::SPEED;
+        sf::Vector2f vel = randomizedDir * Bullet::SPEED * speed(gen);
         pellets.push_back(std::make_unique<Bullet>(mSprite.getPosition() + dir * (mSprite.getRadius() + 6.f), vel));
     }
     return pellets;
