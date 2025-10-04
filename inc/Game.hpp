@@ -12,35 +12,35 @@ class Interface;
 
 class Game {
 public:
-	Game();
-	~Game();
-	void run();
+  Game();
+  ~Game();
+  void run();
 
 private:
-	void processEvents();
-	void update(sf::Time dt);
-	void render();
+  void processEvents();
+  void update(sf::Time dt);
+  void render();
 
-	void handlePlayerShooting();
-	void spawnEnemy();
+  void handlePlayerShooting();
+  void spawnEnemy();
 
-	sf::RenderWindow mWindow;
-	std::unique_ptr<Player> mPlayer;
-	std::vector<std::unique_ptr<Bullet>> mBullets;
-	std::vector<std::unique_ptr<Enemy>> mEnemies;
+  sf::RenderWindow mWindow;
+  std::unique_ptr<Player> mPlayer;
+  std::vector<std::unique_ptr<Bullet>> mBullets;
+  std::vector<std::unique_ptr<Enemy>> mEnemies;
 
-	// particle effects for hits
-	std::unique_ptr<class ParticleSystem> mParticles;
+  // particle effects for hits
+  std::unique_ptr<class ParticleSystem> mParticles;
 
-	// UI interface
-	std::unique_ptr<class Interface> mInterface;
+  // UI interface
+  std::unique_ptr<class Interface> mInterface;
 
-	ResourceManager* mResources = nullptr;
+  ResourceManager *mResources = nullptr;
 
-	int mScore = 0;
+  int mScore = 0;
 
-	sf::Clock mSpawnClock;
-	float mSpawnInterval = 1.2f; // seconds
+  sf::Clock mSpawnClock;
+  float mSpawnInterval = 1.2f; // seconds
 
-	bool mIsRunning = true;
+  bool mIsRunning = true;
 };

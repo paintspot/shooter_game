@@ -41,13 +41,12 @@ void Player::render(sf::RenderWindow& window) {
     window.draw(mSprite);
 }
 
-std::unique_ptr<Bullet> Player::shoot(const sf::Vector2f& target) {
-    if (mShootTimer < mShootCooldown) return nullptr;
+std::vector<std::unique_ptr<Bullet>> Player::shootSingleBullet(const sf::Vector2f& target) {
     mShootTimer = 0.f;
 
     sf::Vector2f dir = target - mSprite.getPosition();
     float len = std::sqrt(dir.x * dir.x + dir.y * dir.y);
-    if (len == 0.f) return nullptr;
+    if (len == 0.f) return {};
     dir /= len;
 
     // pick a small random angle in radians (say ±5 degrees = ±0.087 rad)
@@ -67,6 +66,70 @@ std::unique_ptr<Bullet> Player::shoot(const sf::Vector2f& target) {
 
     // scale to bullet speed
     sf::Vector2f vel = randomizedDir * Bullet::SPEED;
+    std::vector<std::unique_ptr<Bullet>> bullets;
+    bullets.push_back(std::make_unique<Bullet>(mSprite.getPosition() + dir * (mSprite.getRadius() + 6.f), vel));
+    return bullets;
+}
 
-    return std::make_unique<Bullet>(mSprite.getPosition() + dir * (mSprite.getRadius() + 6.f), vel);
+std::vector<std::unique_ptr<Bullet>> Player::shootShotgun(const sf::Vector2f& target) {
+    mShootTimer = 0.f;
+
+    sf::Vector2f dir = target - mSprite.getPosition();
+    float len = std::sqrt(dir.x * dir.x + dir.y * dir.y);
+    if (len == 0.f) return {};
+    dir /= len;
+
+    // create multiple bullets with slight angle variations
+    std::vector<std::unique_ptr<Bullet>> pellets;
+    for (int i = -2; i <= 2; ++i) {
+        float angle = i * 0.1f; // spread of 0.2 radians
+        float cosA = std::cos(angle);
+        float sinA = std::sin(angle);
+
+        sf::Vector2f randomizedDir(
+            dir.x * cosA - dir.y * sinA,
+            dir.x * sinA + dir.y * cosA
+        );
+
+        sf::Vector2f vel = randomizedDir * Bullet::SPEED;
+        pellets.push_back(std::make_unique<Bullet>(mSprite.getPosition() + dir * (mSprite.getRadius() + 6.f), vel));
+    }
+    return pellets;
+}
+
+std::vector<std::unique_ptr<Bullet>> Player::shootLaser(const sf::Vector2f& target) {
+    // Not implemented yet
+    return {};
+}
+
+std::vector<std::unique_ptr<Bullet>> Player::shootFlamethrower(const sf::Vector2f& target) {
+    // Not implemented yet
+    return {};
+}
+
+std::vector<std::unique_ptr<Bullet>> Player::shoot(const sf::Vector2f& target) {
+    if (mShootTimer < mShootCooldown) return {};
+
+    switch (WeaponType(mCurrentWeapon))
+    {
+    case WEAPON_PISTOL:
+        mShootCooldown = 0.5f;
+        return shootSingleBullet(target);
+    case WEAPON_RIFLE:
+        mShootCooldown = 0.1f;
+        return shootSingleBullet(target);
+    case WEAPON_SHOTGUN:
+        mShootCooldown = 1.0f;
+        return shootShotgun(target);
+    case WEAPON_LASER:
+        mShootCooldown = 0.2f;      
+        return shootLaser(target);
+    case WEAPON_FLAMETHROWER:
+        mShootCooldown = 0.1f;
+        return shootFlamethrower(target);
+
+    default:
+        mShootCooldown = 0.5f;
+        return {};
+    }
 }
