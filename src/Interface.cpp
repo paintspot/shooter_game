@@ -18,6 +18,8 @@ void Interface::setWeapon(WeaponType type) {
 void Interface::render(sf::RenderWindow& window) {
     if (mWeaponTexture.getSize().x == 0) return; // nothing loaded
 
+
+
     // draw a background rect
     sf::RectangleShape bg(sf::Vector2f(ICON_SIZE * 5 + 8.f, ICON_SIZE + 8.f));
     bg.setFillColor(sf::Color(20,20,20,200));
@@ -43,4 +45,7 @@ void Interface::render(sf::RenderWindow& window) {
         }
         window.draw(s);
     }
+
+    mScoreText.setString("Score: " + std::to_string(mScore));
+    window.draw(mScoreText);
 }

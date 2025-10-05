@@ -37,7 +37,10 @@ private:
 
   ResourceManager *mResources = nullptr;
 
-  int mScore = 0;
+  
+  int mScoreForKillingNormalEnemy = 1;
+  int mHitBurstCount = 10;
+  int mKillBurstCount = 18;
 
   sf::Clock mSpawnClock;
   float mSpawnInterval = 1.2f; // seconds

@@ -5,6 +5,7 @@
 #include "ParticleSystem.hpp"
 #include "Player.hpp"
 #include "ResourceManager.hpp"
+#include "defines.hpp"
 
 #include <algorithm>
 #include <cstdlib>
@@ -15,13 +16,13 @@
 Game::Game() {
   // Create window in a way compatible with both SFML 2 and 3
 #if SFML_VERSION_MAJOR >= 3
-  sf::VideoMode vm(sf::Vector2u(800u, 600u));
+  sf::VideoMode vm(sf::Vector2u(WIN_WIDTH, WIN_HEIGHT));
   mWindow.create(vm, "Top-Down Shooter");
 #else
-  sf::VideoMode vm(800, 600);
+  sf::VideoMode vm(WIN_WIDTH, WIN_HEIGHT);
   mWindow.create(vm, "Top-Down Shooter");
 #endif
-  mWindow.setFramerateLimit(60);
+  mWindow.setFramerateLimit(FPS);
   mPlayer = std::make_unique<Player>(sf::Vector2f(400.f, 300.f));
   mParticles = std::make_unique<ParticleSystem>();
   mInterface = std::make_unique<Interface>();
@@ -141,11 +142,11 @@ void Game::update(sf::Time dt) {
         e->hurt(1);
         b->kill();
         // spawn small particle burst on hit
-        mParticles->burst(b->getPosition(), sf::Color::Yellow, 10);
+        mParticles->burst(b->getPosition(), sf::Color::Yellow, mHitBurstCount);
         if (!e->isAlive()) {
-          mScore += 10;
+          mInterface->setScore(mInterface->getScore() + mScoreForKillingNormalEnemy);
           // larger burst for kill
-          mParticles->burst(e->getPosition(), sf::Color::Red, 18);
+          mParticles->burst(e->getPosition(), sf::Color::Red, mKillBurstCount);
         }
       }
     }
@@ -180,8 +181,6 @@ void Game::render() {
   // render interface
   if (mInterface)
     mInterface->render(mWindow);
-
-  (void)mScore;
 
   mWindow.display();
 }
