@@ -29,13 +29,13 @@ Tips if CMake doesn't find the right SFML SDK:
 
 ```powershell
 # SFML 2.6.2 in your Documents
-cmake .. -DSFML_DIR="C:/Users/Korvfabriken/Documents/libraries/SFML-2.6.2/lib/cmake/SFML" -G "Ninja"
+cmake .. -DSFML_DIR="C:/Users/<User>/Documents/libraries/SFML-2.6.2/lib/cmake/SFML" -G "Ninja"
 
 # or SFML 2.6.1 on E: drive
-cmake .. -DSFML_DIR="E:/SFML-2.6.1/lib/cmake/SFML" -G "Visual Studio 17 2022"
+cmake .. -DSFML_DIR="C:/SFML-2.6.1/lib/cmake/SFML" -G "Visual Studio 17 2022"
 
 # or SFML 3.0
-cmake .. -DSFML_DIR="E:/SFML-3.0.0/lib/cmake/SFML" -G "Visual Studio 17 2022"
+cmake .. -DSFML_DIR="C:/SFML-3.0.0/lib/cmake/SFML" -G "Visual Studio 17 2022"
 ```
 
 - Important: Use the SFML build that matches your compiler (MSVC vs MinGW). If you build with MSVC, link against MSVC-built SFML. If you use MinGW (GCC) toolchain, use MinGW-built SFML.
