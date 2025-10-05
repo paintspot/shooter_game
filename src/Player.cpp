@@ -21,11 +21,14 @@ void Player::update(float dt, const sf::RenderWindow& window) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) dir.x -= 1.f;
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::D) || sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) dir.x += 1.f;
 
-    if (dir.x != 0.f || dir.y != 0.f) {
-        float len = std::sqrt(dir.x*dir.x + dir.y*dir.y);
-        dir /= len;
-        mSprite.move(dir * mSpeed * dt);
-    }
+    // if (dir.x != 0.f || dir.y != 0.f) {
+    //     float len = std::sqrt(dir.x*dir.x + dir.y*dir.y);
+    //     dir /= len;
+    //     mSprite.move(dir * mSpeed * dt);
+    // }
+    // Update smooth motion
+    mMover.update(dt, dir);
+    mSprite.move(mMover.getDisplacement(dt));
 
     // rotate towards mouse
     sf::Vector2i mouse = sf::Mouse::getPosition(const_cast<sf::RenderWindow&>(window));

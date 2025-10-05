@@ -5,6 +5,7 @@
 #include <memory>
 #include "defines.hpp"
 #include "interface.hpp"
+#include "MotionUtils.hpp"
 
 class Bullet;
 
@@ -31,4 +32,5 @@ private:
     float mSpeed = 220.f;
     float mShootCooldown = 0.5f;
     float mShootTimer = 0.f;
+    SmoothMover mMover{2000.f, 300.f, 0.85f};
 };
